@@ -1,128 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Hybrid Narratives – AR Zine</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <link rel="stylesheet" href="./style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Hybrid Narratives - AR Zine</title>
+  <link rel="stylesheet" href="./style.css" />
 
-  <!-- A-Frame + AR.js (cloud-linked, no install needed) -->
+  <!-- A-Frame 1.3.0 & AR.js 3.4.5 -->
   <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
 </head>
 <body>
-
-  <!-- Camera + marker tracking. Each marker has its own .patt file in the repo root. -->
   <a-scene
     embedded
     vr-mode-ui="enabled: false"
-    renderer="logarithmicDepthBuffer: true; precision: medium;"
-    arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; maxDetectionRate: 30;">
+    renderer="logarithmicDepthBuffer: true; alpha: true;"
+    arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;"
+  >
+    <a-assets>
+      <img id="img-story-1" src="./Story1.png" crossorigin="anonymous" />
+      <img id="img-story-2" src="./Story2.png" crossorigin="anonymous" />
+      <img id="img-story-3" src="./Story3.png" crossorigin="anonymous" />
+      <img id="img-story-4" src="./Story4.png" crossorigin="anonymous" />
+      <img id="img-story-5" src="./Story5.png" crossorigin="anonymous" />
+    </a-assets>
 
-    <a-marker id="marker-1" type="pattern" url="./pattern-marker-01.patt"></a-marker>
-    <a-marker id="marker-2" type="pattern" url="./pattern-marker-02.patt"></a-marker>
-    <a-marker id="marker-3" type="pattern" url="./pattern-marker-03.patt"></a-marker>
-    <a-marker id="marker-4" type="pattern" url="./pattern-marker-04.patt"></a-marker>
-    <a-marker id="marker-5" type="pattern" url="./pattern-marker-05.patt"></a-marker>
+    <!-- Marker 1 -->
+    <a-marker id="marker-1" type="pattern" url="./pattern-marker-01.patt">
+      <a-plane
+        src="#img-story-1"
+        width="1.6"
+        height="2.1"
+        position="0 0.01 -0.22"
+        rotation="-90 0 0"
+        material="shader: flat; side: double;"
+      ></a-plane>
+      <a-plane
+        width="1.6"
+        height="0.72"
+        position="0 0.02 0.68"
+        rotation="-90 0 0"
+        material="color: #000000; opacity: 0.78; transparent: true; shader: flat;"
+      ></a-plane>
+      <a-text
+        value="When I was 17, me and my family visited my grandpa’s hometown in Nagaland, India. We were at the base of the mountain and saw a path that villagers had used to take before the roads were built. My dad suggested that we attempt to climb the path, while my mom drove up."
+        color="#ffffff"
+        align="center"
+        anchor="center"
+        baseline="center"
+        width="1.48"
+        wrap-count="44"
+        position="0 0.03 0.68"
+        rotation="-90 0 0"
+      ></a-text>
+    </a-marker>
+
+    <!-- Marker 2 -->
+    <a-marker id="marker-2" type="pattern" url="./pattern-marker-02.patt">
+      <a-plane
+        src="#img-story-2"
+        width="1.6"
+        height="2.1"
+        position="0 0.01 -0.28"
+        rotation="-90 0 0"
+        material="shader: flat; side: double;"
+      ></a-plane>
+      <a-plane
+        width="1.6"
+        height="0.92"
+        position="0 0.02 0.74"
+        rotation="-90 0 0"
+        material="color: #000000; opacity: 0.78; transparent: true; shader: flat;"
+      ></a-plane>
+      <a-text
+        value="Me and my 4 cousins all set off on the trail, laughing with each other and making fun of my uncle who started sweating 2 minutes in. Having lived in Nagaland their whole life, they spoke in Sema to each other, but English to me and my sister so we could understand. Unliking other hikes I had been on, the journey was very steep with no paved route, and the dirt made it hard to find grip."
+        color="#ffffff"
+        align="center"
+        anchor="center"
+        baseline="center"
+        width="1.48"
+        wrap-count="46"
+        position="0 0.03 0.74"
+        rotation="-90 0 0"
+      ></a-text>
+    </a-marker>
+
+    <!-- Marker 3 -->
+    <a-marker id="marker-3" type="pattern" url="./pattern-marker-03.patt">
+      <a-plane
+        src="#img-story-3"
+        width="1.6"
+        height="2.1"
+        position="0 0.01 -0.2"
+        rotation="-90 0 0"
+        material="shader: flat; side: double;"
+      ></a-plane>
+      <a-plane
+        width="1.6"
+        height="0.62"
+        position="0 0.02 0.64"
+        rotation="-90 0 0"
+        material="color: #000000; opacity: 0.78; transparent: true; shader: flat;"
+      ></a-plane>
+      <a-text
+        value="30 minutes in, our legs felt like noodles, our breaths were staggered, and we wanted nothing but to reach the top and eat some warm dahl and rice. My dad saw us struggling, and let us pause to take a break."
+        color="#ffffff"
+        align="center"
+        anchor="center"
+        baseline="center"
+        width="1.48"
+        wrap-count="44"
+        position="0 0.03 0.64"
+        rotation="-90 0 0"
+      ></a-text>
+    </a-marker>
+
+    <!-- Marker 4 -->
+    <a-marker id="marker-4" type="pattern" url="./pattern-marker-04.patt">
+      <a-plane
+        src="#img-story-4"
+        width="1.6"
+        height="2.1"
+        position="0 0.01 -0.34"
+        rotation="-90 0 0"
+        material="shader: flat; side: double;"
+      ></a-plane>
+      <a-plane
+        width="1.6"
+        height="1.15"
+        position="0 0.02 0.82"
+        rotation="-90 0 0"
+        material="color: #000000; opacity: 0.78; transparent: true; shader: flat;"
+      ></a-plane>
+      <a-text
+        value="We splayed into a wooden hut, catching our breaths, looking down onto the narrow and steep path we had so far braved. Looking at us, my Dad began sharing tales of how our grandparents used this path to harvest rice in the pattie fields, carrying heavy straw baskets on their back the whole trip.&#10;&#10;Me and my cousins sat humbled, thinking about how what would be a once in a lifetime experience for us was what our grandparents had endured every day, to make a living and provide for their families."
+        color="#ffffff"
+        align="center"
+        anchor="center"
+        baseline="center"
+        width="1.48"
+        wrap-count="48"
+        position="0 0.03 0.82"
+        rotation="-90 0 0"
+      ></a-text>
+    </a-marker>
+
+    <!-- Marker 5 -->
+    <a-marker id="marker-5" type="pattern" url="./pattern-marker-05.patt">
+      <a-plane
+        src="#img-story-5"
+        width="1.6"
+        height="2.1"
+        position="0 0.01 -0.22"
+        rotation="-90 0 0"
+        material="shader: flat; side: double;"
+      ></a-plane>
+      <a-plane
+        width="1.6"
+        height="0.68"
+        position="0 0.02 0.66"
+        rotation="-90 0 0"
+        material="color: #000000; opacity: 0.78; transparent: true; shader: flat;"
+      ></a-plane>
+      <a-text
+        value="As we finally reached the peak, we looked down to see a beautiful canvas of thatchet homes, mithun, and the valley below us. Without realizing I had teared up, the culmination of my roots here and my existence and future all weaving together."
+        color="#ffffff"
+        align="center"
+        anchor="center"
+        baseline="center"
+        width="1.48"
+        wrap-count="44"
+        position="0 0.03 0.66"
+        rotation="-90 0 0"
+      ></a-text>
+    </a-marker>
 
     <a-entity camera></a-entity>
   </a-scene>
 
-  <!-- Hint shown until a marker is found -->
   <div id="hint">Point your camera at an icon</div>
 
-  <!-- Narrative pop-up -->
-  <div id="story-card" class="hidden" aria-live="polite">
-    <img id="story-image" alt="">
-    <div class="story-overlay">
-      <p id="story-text"></p>
-    </div>
-  </div>
-
   <script>
-    // ---------- 1. YOUR STORY ----------
-    // image: JPEGs in the repo root (image1.jpg ... image5.jpg)
-    const STORY = {
-      "marker-1": {
-        image: "./Story1.png",
-        text: "When I was 17, me and my family visited my grandpa’s hometown in Nagaland, India. We were at the base of the mountain and saw a path that villagers had used to take before the roads were built. My dad suggested that we attempt to climb the path, while my mom drove up."
-      },
-      "marker-2": {
-        image: "./Story2.png",
-        text: "Me and my 4 cousins all set off on the trail, laughing with each other and making fun of my uncle who started sweating 2 minutes in. Having lived in Nagaland their whole life, they spoke in Sema to each other, but English to me and my sister so we could understand. Unliking other hikes I had been on, the journey was very steep with no paved route, and the dirt made it hard to find grip."
-      },
-      "marker-3": {
-        image: "./Story3.png",
-        text: "30 minutes in, our legs felt like noodles, our breaths were staggered, and we wanted nothing but to reach the top and eat some warm dahl and rice. My dad saw us struggling, and let us pause to take a break."
-      },
-      "marker-4": {
-        image: "./Story4.png",
-        text: "We splayed into a wooden hut, catching our breaths, looking down onto the narrow and steep path we had so far braved. Looking at us, my Dad began sharing tales of how our grandparents used this path to harvest rice in the pattie fields, carrying heavy straw baskets on their back the whole trip.\n\nMe and my cousins sat humbled, thinking about how what would be a once in a lifetime experience for us was what our grandparents had endured every day, to make a living and provide for their families."
-      },
-      "marker-5": {
-        image: "./Story5.png",
-        text: "As we finally reached the peak, we looked down to see a beautiful canvas of thatchet homes, mithun, and the valley below us. Without realizing I had teared up, the culmination of my roots here and my existence and future all weaving together."
-      }
-    };
+    const hint = document.getElementById('hint');
+    const markers = document.querySelectorAll('a-marker');
+    let visibleCount = 0;
 
-    const TYPING_SPEED_MS = 35;   // lower = faster
-    const LOST_DELAY_MS   = 500;  // delay
-
-    // ---------- 2. ELEMENTS ----------
-    const card  = document.getElementById("story-card");
-    const img   = document.getElementById("story-image");
-    const textEl = document.getElementById("story-text");
-    const hint  = document.getElementById("hint");
-
-    let activeId = null;
-    let typeTimer = null;
-    let lostTimer = null;
-
-    // ---------- 3. TYPEWRITER ----------
-    function typeText(fullText) {
-      clearInterval(typeTimer);
-      textEl.textContent = "";
-      textEl.classList.add("typing");
-      let i = 0;
-      typeTimer = setInterval(() => {
-        textEl.textContent = fullText.slice(0, ++i);
-        textEl.scrollTop = textEl.scrollHeight;
-        if (i >= fullText.length) {
-          clearInterval(typeTimer);
-          textEl.classList.remove("typing");
-        }
-      }, TYPING_SPEED_MS);
-    }
-
-    function showStory(id) {
-      const entry = STORY[id];
-      if (!entry) return;
-      activeId = id;
-      img.src = entry.image;
-      card.classList.remove("hidden");
-      hint.classList.add("hidden");
-      typeText(entry.text);
-    }
-
-    function hideStory() {
-      clearInterval(typeTimer);
-      activeId = null;
-      card.classList.add("hidden");
-      hint.classList.remove("hidden");
-    }
-
-    // ---------- 4. MARKER EVENTS ----------
-    Object.keys(STORY).forEach((id) => {
-      const marker = document.getElementById(id);
-
-      marker.addEventListener("markerFound", () => {
-        clearTimeout(lostTimer);
-        if (activeId !== id) showStory(id);   // don't restart typing on re-lock
+    markers.forEach((marker) => {
+      marker.addEventListener('markerFound', () => {
+        visibleCount += 1;
+        if (hint) hint.classList.add('hidden');
       });
 
-      marker.addEventListener("markerLost", () => {
-        if (activeId !== id) return;
-        lostTimer = setTimeout(hideStory, LOST_DELAY_MS);
+      marker.addEventListener('markerLost', () => {
+        visibleCount = Math.max(0, visibleCount - 1);
+        if (visibleCount === 0 && hint) {
+          hint.classList.remove('hidden');
+        }
       });
     });
   </script>
